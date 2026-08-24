@@ -1,0 +1,98 @@
+.state {
+  padding: 46px 32px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.state-icon { color: var(--accent); }
+.state-icon-warn { color: var(--warm); }
+
+.state-title {
+  margin-top: 16px;
+  font-size: var(--step-1);
+  font-weight: 620;
+  letter-spacing: -0.015em;
+}
+
+.state-copy {
+  margin-top: 8px;
+  max-width: 44ch;
+  color: var(--text-2);
+  font-size: var(--step--1);
+  line-height: 1.55;
+}
+
+.state-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 22px;
+}
+
+.chip {
+  padding: 7px 15px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: var(--step--1);
+  font-weight: 550;
+  cursor: pointer;
+  transition: all 0.16s var(--ease);
+}
+.chip:hover {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+  transform: translateY(-1px);
+}
+
+.state-retry {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 20px;
+  padding: 9px 18px;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: var(--step--1);
+  font-weight: 550;
+  cursor: pointer;
+}
+.state-retry:hover { filter: brightness(1.08); }
+
+/* --- skeletons --- */
+.skeleton-wrap { display: flex; flex-direction: column; gap: 16px; }
+
+.sk {
+  position: relative;
+  overflow: hidden;
+  border-color: var(--border);
+  background: var(--surface-1);
+}
+.sk::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text-3) 12%, transparent), transparent);
+  animation: sk-sweep 1.4s ease-in-out infinite;
+}
+@keyframes sk-sweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+.sk-hero { height: 236px; }
+.sk-chart { height: 272px; }
+.sk-days { height: 300px; }
+.sk-tile { height: 104px; }
+.sk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 12px;
+}

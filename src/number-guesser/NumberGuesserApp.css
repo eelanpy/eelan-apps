@@ -1,0 +1,221 @@
+.ng { padding-top: 22px; }
+
+.ng-head { margin-bottom: 22px; }
+
+.ng-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--step-2);
+  font-weight: 620;
+  letter-spacing: -0.03em;
+  color: var(--text-1);
+}
+.ng-title svg { color: var(--accent); }
+
+.ng-sub {
+  margin-top: 6px;
+  max-width: 64ch;
+  font-size: var(--step--1);
+  color: var(--text-2);
+  line-height: 1.55;
+}
+
+.ng-layout { display: flex; flex-direction: column; gap: 16px; }
+.ng-col { display: flex; flex-direction: column; gap: 16px; }
+
+@media (min-width: 940px) {
+  .ng-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 400px) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.ng-panel { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+
+/* Range chips */
+.ng-ranges { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+.ng-range {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  padding: 10px 4px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: var(--step-0);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s var(--ease);
+}
+.ng-range:hover { border-color: var(--border-strong); color: var(--text-1); }
+.ng-range.is-on {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+}
+.ng-range-best {
+  font-size: var(--step--2);
+  font-weight: 550;
+  color: var(--text-3);
+}
+.ng-range.is-on .ng-range-best { color: var(--accent-ink); opacity: 0.75; }
+
+.ng-prompt {
+  font-size: var(--step--1);
+  color: var(--text-2);
+}
+.ng-prompt strong { color: var(--text-1); font-weight: 650; }
+
+/* Guess entry */
+.ng-form { display: flex; gap: 8px; }
+
+.ng-input-wrap { position: relative; flex: 1; }
+
+.ng-input {
+  width: 100%;
+  height: 50px;
+  padding: 0 42px 0 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  background: var(--surface-2);
+  color: var(--text-1);
+  font-size: var(--step-2);
+  font-weight: 350;
+  letter-spacing: -0.02em;
+  outline: none;
+  transition: border-color 0.16s var(--ease), box-shadow 0.16s var(--ease);
+}
+.ng-input:focus {
+  border-color: var(--accent);
+  background: var(--surface-1);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.ng-input::placeholder { color: var(--text-3); opacity: 0.55; }
+.ng-input:disabled { opacity: 0.5; }
+.ng-input[aria-invalid='true'] { border-color: var(--warm); }
+
+.ng-kbd {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 24px; height: 22px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface-3);
+  color: var(--text-3);
+  pointer-events: none;
+}
+
+.ng-submit {
+  flex: none;
+  padding: 0 22px;
+  border: none;
+  border-radius: var(--r-md);
+  background: var(--accent);
+  color: #fff;
+  font-size: var(--step-0);
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.16s var(--ease);
+}
+.ng-submit:hover:not(:disabled) { filter: brightness(1.08); }
+.ng-submit:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Reserved height stops the panel jumping when a message appears. */
+.ng-msg-slot { min-height: 18px; margin-top: -6px; }
+.ng-error { font-size: var(--step--1); color: var(--warm); font-weight: 550; }
+
+.ng-actions { display: flex; gap: 8px; padding-top: 4px; }
+
+.ng-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: none;
+  color: var(--text-2);
+  font-size: var(--step--1);
+  font-weight: 550;
+  cursor: pointer;
+  transition: all 0.16s var(--ease);
+}
+.ng-ghost:hover { border-color: var(--accent); color: var(--accent-ink); }
+
+/* Win card */
+.ng-win {
+  padding: 30px 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border-color: color-mix(in srgb, var(--good) 34%, transparent);
+  background: var(--good-soft);
+}
+.ng-win > svg { color: var(--good); }
+
+.ng-win-num {
+  margin-top: 6px;
+  font-size: clamp(3rem, 9vw, 4.2rem);
+  font-weight: 250;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  color: var(--text-1);
+}
+.ng-win-line {
+  margin-top: 8px;
+  font-size: var(--step-0);
+  color: var(--text-1);
+}
+.ng-win-line strong { font-weight: 700; }
+.ng-win-meta {
+  margin-top: 4px;
+  font-size: var(--step--1);
+  color: var(--text-2);
+}
+.ng-win-again { margin-top: 18px; height: 42px; background: var(--good); }
+
+.ng-hist-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.ng-count {
+  font-size: var(--step-1);
+  font-weight: 350;
+  letter-spacing: -0.02em;
+  color: var(--text-1);
+}
+
+.ng-empty {
+  padding: 44px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: var(--text-2);
+}
+.ng-empty > svg { color: var(--accent); }
+.ng-empty h2 {
+  margin-top: 14px;
+  font-size: var(--step-1);
+  font-weight: 620;
+  letter-spacing: -0.015em;
+  color: var(--text-1);
+}
+.ng-empty p {
+  margin-top: 8px;
+  max-width: 42ch;
+  font-size: var(--step--1);
+  line-height: 1.55;
+}

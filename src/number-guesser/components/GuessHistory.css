@@ -1,0 +1,45 @@
+.hist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+
+.hist-row {
+  display: grid;
+  grid-template-columns: 26px 62px 1fr;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-left-width: 3px;
+  border-radius: var(--r-sm);
+  background: var(--surface-2);
+}
+.hist-row.is-high { border-left-color: var(--warm); }
+.hist-row.is-low { border-left-color: var(--cool); }
+.hist-row.is-correct {
+  border-left-color: var(--good);
+  background: var(--good-soft);
+  border-color: color-mix(in srgb, var(--good) 30%, transparent);
+}
+
+.hist-n {
+  font-size: var(--step--2);
+  font-weight: 600;
+  color: var(--text-3);
+}
+
+.hist-value {
+  font-size: var(--step-1);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text-1);
+}
+
+.hist-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--step--1);
+  font-weight: 550;
+  color: var(--text-2);
+}
+.hist-row.is-high .hist-verdict { color: var(--warm); }
+.hist-row.is-low .hist-verdict { color: var(--cool); }
+.hist-row.is-correct .hist-verdict { color: var(--good); }

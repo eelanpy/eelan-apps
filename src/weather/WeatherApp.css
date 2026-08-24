@@ -1,0 +1,75 @@
+/* Ambient condition wash. Sits behind everything at low opacity, so the
+   weather colours the page without ever touching text contrast. */
+.wx-glow {
+  position: fixed;
+  inset: -20% -10% auto -10%;
+  height: 62vh;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--glow-opacity);
+  background:
+    radial-gradient(60% 70% at 22% 0%, var(--tint-a, transparent), transparent 68%),
+    radial-gradient(52% 62% at 82% 8%, var(--tint-b, transparent), transparent 66%);
+  filter: blur(24px);
+  transition: opacity 0.6s var(--ease);
+}
+
+.unit-switch {
+  display: flex;
+  flex: none;
+  padding: 3px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+}
+.unit-switch button {
+  min-width: 42px;
+  padding: 4px 10px;
+  border: none;
+  border-radius: 999px;
+  background: none;
+  color: var(--text-3);
+  font-size: var(--step--1);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.16s var(--ease);
+}
+.unit-switch button.is-on {
+  background: var(--surface-1);
+  color: var(--text-1);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Search grows; the unit switch stays pinned to the right of the same row. */
+.app-tools {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+.app-search { flex: 1; max-width: 560px; }
+
+.layout { display: flex; flex-direction: column; gap: 16px; }
+
+.app-foot {
+  margin-top: 28px;
+  text-align: center;
+  font-size: var(--step--2);
+  color: var(--text-3);
+}
+.app-foot a { color: var(--text-2); text-decoration: none; border-bottom: 1px solid var(--border-strong); }
+.app-foot a:hover { color: var(--accent); }
+
+/* On wide screens the hero and the detail tiles sit side by side. */
+@media (min-width: 900px) {
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+    align-items: start;
+  }
+  .now { grid-column: 1; grid-row: 1; }
+  .details { grid-column: 2; grid-row: 1; }
+  .hourly { grid-column: 1 / -1; }
+  .daily { grid-column: 1 / -1; }
+}
+

@@ -1,0 +1,104 @@
+.mv { padding: 18px; display: flex; flex-direction: column; gap: 14px; }
+
+.mv-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.mv-name {
+  font-size: var(--step-0);
+  font-weight: 620;
+  letter-spacing: -0.015em;
+  color: var(--text-1);
+  line-height: 1.3;
+}
+.mv-year {
+  margin-left: 8px;
+  font-size: var(--step--1);
+  font-weight: 500;
+  color: var(--text-3);
+}
+
+.mv-verdict {
+  flex: none;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: var(--step--2);
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.mv-verdict.is-great { background: var(--good-soft); color: var(--good); }
+.mv-verdict.is-good  { background: var(--accent-soft); color: var(--accent-ink); }
+.mv-verdict.is-warn  { background: var(--surface-3); color: var(--text-2); }
+.mv-verdict.is-bad   { background: color-mix(in srgb, var(--warm) 15%, transparent); color: var(--warm); }
+
+.mv-figures {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.mv-fig-label {
+  font-size: var(--step--2);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.mv-fig-value {
+  margin-top: 3px;
+  font-size: var(--step-1);
+  font-weight: 350;
+  letter-spacing: -0.025em;
+  color: var(--text-1);
+}
+
+.mv-bars { display: grid; gap: 6px; }
+
+.mv-bar-row {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  align-items: center;
+  gap: 10px;
+}
+.mv-bar-label { font-size: var(--step--2); color: var(--text-3); }
+
+.mv-bar-track {
+  height: 8px;
+  border-radius: 3px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+.mv-bar {
+  display: block;
+  height: 100%;
+  border-radius: 0 4px 4px 0;
+}
+.mv-bar.is-budget { background: var(--series-1); }
+.mv-bar.is-box { background: var(--series-2); }
+
+.mv-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  align-self: flex-start;
+  padding: 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--text-2);
+  font-size: var(--step--1);
+  font-weight: 550;
+  text-decoration: none;
+  transition: all 0.16s var(--ease);
+}
+a.mv-link:hover {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+.mv-link.is-off { color: var(--text-3); border-style: dashed; }

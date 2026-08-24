@@ -1,0 +1,80 @@
+.hm { padding-top: 22px; }
+
+.hm-head { margin-bottom: 22px; }
+
+.hm-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--step-2);
+  font-weight: 620;
+  letter-spacing: -0.03em;
+  color: var(--text-1);
+}
+.hm-title svg { color: var(--accent); }
+
+.hm-sub {
+  margin-top: 6px;
+  max-width: 66ch;
+  font-size: var(--step--1);
+  color: var(--text-2);
+  line-height: 1.55;
+}
+
+.hm-layout { display: flex; flex-direction: column; gap: 16px; }
+.hm-col { display: flex; flex-direction: column; gap: 16px; }
+
+@media (min-width: 940px) {
+  .hm-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 380px) minmax(0, 1fr);
+    align-items: start;
+  }
+}
+
+.hm-state {
+  padding: 44px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: var(--text-2);
+}
+.hm-state > svg { color: var(--accent); }
+.hm-state h2 {
+  margin-top: 14px;
+  font-size: var(--step-1);
+  font-weight: 620;
+  letter-spacing: -0.015em;
+  color: var(--text-1);
+}
+.hm-state p {
+  margin-top: 8px;
+  max-width: 46ch;
+  font-size: var(--step--1);
+  line-height: 1.55;
+}
+.hm-state code {
+  padding: 2px 6px;
+  border-radius: 5px;
+  background: var(--surface-3);
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-size: 0.92em;
+  letter-spacing: 0.08em;
+}
+
+.hm-example {
+  margin-top: 18px;
+  padding: 9px 18px;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: var(--step--1);
+  font-weight: 550;
+  cursor: pointer;
+}
+.hm-example code { background: rgba(255, 255, 255, 0.18); color: #fff; }
+.hm-example:hover { filter: brightness(1.08); }
+
+.hm-spin { animation: spin 0.9s linear infinite; }

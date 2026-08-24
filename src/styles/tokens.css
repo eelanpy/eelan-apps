@@ -1,0 +1,126 @@
+/* ---------------------------------------------------------------------------
+   Design tokens. Light is the base definition; the dark values are re-declared
+   under both the OS media query and the [data-theme] scope so the in-app toggle
+   wins in either direction.
+   --------------------------------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  --bg:            #eef1f6;
+  --surface-1:     #ffffff;
+  --surface-2:     #f6f8fb;
+  --surface-3:     #eaeff5;
+  --border:        #dde3ec;
+  --border-strong: #c6d0dd;
+
+  --text-1: #10151d;
+  --text-2: #4d5866;
+  --text-3: #7b8697;
+
+  --accent:      #2a78d6;
+  --accent-soft: #e8f1fc;
+  --accent-ink:  #1c5aa6;
+
+  --series-1: #2a78d6;   /* validated: light band, chroma, >=3:1 on #ffffff */
+  --series-2: #eb6834;   /* slot 2; pair 1+2 passes CVD and normal-vision floors */
+  --grid:     #e6ebf2;
+
+  --warm: #e2652f;
+  --cool: #3d7fc1;
+
+  /* Status — reserved, never reused as a series colour. */
+  --good:      #12805a;
+  --good-soft: #e4f4ed;
+
+  --shadow-sm: 0 1px 2px rgba(16, 21, 29, 0.06);
+  --shadow-md: 0 4px 16px -4px rgba(16, 21, 29, 0.10), 0 1px 3px rgba(16, 21, 29, 0.05);
+  --shadow-lg: 0 20px 48px -20px rgba(16, 21, 29, 0.24), 0 2px 8px rgba(16, 21, 29, 0.06);
+
+  --glow-opacity: 0.20;
+
+  --r-sm: 8px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+
+  --step-0: 0.9375rem;
+  --step--1: 0.8125rem;
+  --step--2: 0.6875rem;
+  --step-1: 1.125rem;
+  --step-2: 1.5rem;
+  --step-3: 2rem;
+
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    color-scheme: dark;
+
+    --bg:            #0b0e13;
+    --surface-1:     #161b22;
+    --surface-2:     #1c222b;
+    --surface-3:     #232a35;
+    --border:        #262d38;
+    --border-strong: #38414f;
+
+    --text-1: #f2f5f9;
+    --text-2: #a4b0c0;
+    --text-3: #6f7d8f;
+
+    --accent:      #3987e5;
+    --accent-soft: #16283f;
+    --accent-ink:  #7fb4f0;
+
+    --series-1: #3987e5;  /* validated: dark band, chroma, >=3:1 on #161b22 */
+    --series-2: #d95926;
+    --grid:     #232a35;
+
+    --warm: #f0854f;
+    --cool: #5c9fe0;
+
+    --good:      #35a87c;
+    --good-soft: #12281f;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    --shadow-md: 0 4px 16px -4px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 20px 48px -20px rgba(0, 0, 0, 0.7), 0 2px 8px rgba(0, 0, 0, 0.4);
+
+    --glow-opacity: 0.30;
+  }
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg:            #0b0e13;
+  --surface-1:     #161b22;
+  --surface-2:     #1c222b;
+  --surface-3:     #232a35;
+  --border:        #262d38;
+  --border-strong: #38414f;
+
+  --text-1: #f2f5f9;
+  --text-2: #a4b0c0;
+  --text-3: #6f7d8f;
+
+  --accent:      #3987e5;
+  --accent-soft: #16283f;
+  --accent-ink:  #7fb4f0;
+
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --grid:     #232a35;
+
+  --warm: #f0854f;
+  --cool: #5c9fe0;
+
+  --good:      #35a87c;
+  --good-soft: #12281f;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 16px -4px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 20px 48px -20px rgba(0, 0, 0, 0.7), 0 2px 8px rgba(0, 0, 0, 0.4);
+
+  --glow-opacity: 0.30;
+}

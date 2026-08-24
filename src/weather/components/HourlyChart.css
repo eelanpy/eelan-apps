@@ -1,0 +1,80 @@
+.hourly { padding: 20px 20px 12px; }
+
+.hourly-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.hourly-toggle {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  padding: 4px 12px;
+  font-size: var(--step--2);
+  font-weight: 550;
+  color: var(--text-2);
+  cursor: pointer;
+}
+.hourly-toggle:hover { border-color: var(--border-strong); color: var(--text-1); }
+
+.hourly-plot { margin-left: -8px; }
+.hourly-plot .recharts-cartesian-grid line { stroke: var(--grid); }
+
+.hourly-tip {
+  min-width: 132px;
+  padding: 10px 12px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-lg);
+}
+.hourly-tip-time {
+  font-size: var(--step--2);
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+.hourly-tip-temp {
+  margin-top: 2px;
+  font-size: var(--step-2);
+  font-weight: 350;
+  letter-spacing: -0.03em;
+  color: var(--text-1);
+}
+.hourly-tip-desc { font-size: var(--step--1); color: var(--text-1); }
+.hourly-tip-meta {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 6px;
+  font-size: var(--step--1);
+  color: var(--text-2);
+}
+.hourly-tip-sep { margin: 0 3px; color: var(--text-3); }
+
+.hourly-table-wrap { overflow-x: auto; margin: 12px 0 8px; }
+.hourly-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--step--1);
+}
+.hourly-table th, .hourly-table td {
+  padding: 8px 12px;
+  text-align: left;
+  white-space: nowrap;
+}
+.hourly-table th {
+  font-size: var(--step--2);
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text-3);
+  border-bottom: 1px solid var(--border);
+}
+.hourly-table td { color: var(--text-2); border-bottom: 1px solid var(--border); }
+.hourly-table tbody tr:last-child td { border-bottom: none; }
+.hourly-table td:nth-child(2) { color: var(--text-1); font-weight: 600; }

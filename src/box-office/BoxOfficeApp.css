@@ -1,0 +1,156 @@
+.bo { padding-top: 22px; }
+
+.bo-head { margin-bottom: 20px; }
+
+.bo-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: var(--step-2);
+  font-weight: 620;
+  letter-spacing: -0.03em;
+  color: var(--text-1);
+}
+.bo-title svg { color: var(--accent); }
+
+.bo-sub {
+  margin-top: 6px;
+  max-width: 64ch;
+  font-size: var(--step--1);
+  color: var(--text-2);
+  line-height: 1.55;
+}
+
+.bo-form { display: flex; gap: 8px; max-width: 620px; }
+
+.bo-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  height: 46px;
+  padding: 0 14px;
+  background: var(--surface-1);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.16s var(--ease), box-shadow 0.16s var(--ease);
+}
+.bo-field:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.bo-lead { color: var(--text-3); flex: none; }
+
+.bo-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: none;
+  color: var(--text-1);
+  font: inherit;
+  outline: none;
+}
+.bo-input::placeholder { color: var(--text-3); }
+
+.bo-spin { color: var(--text-3); flex: none; animation: spin 0.9s linear infinite; }
+
+.bo-submit {
+  flex: none;
+  padding: 0 22px;
+  border: none;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  font-size: var(--step--1);
+  font-weight: 600;
+  cursor: pointer;
+  transition: filter 0.16s var(--ease);
+}
+.bo-submit:hover:not(:disabled) { filter: brightness(1.08); }
+.bo-submit:disabled { opacity: 0.45; cursor: not-allowed; }
+
+.bo-examples {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 14px 0 22px;
+}
+.bo-examples-label {
+  margin-right: 2px;
+  font-size: var(--step--2);
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-3);
+}
+
+.bo-chip {
+  padding: 5px 13px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-2);
+  color: var(--text-2);
+  font-size: var(--step--1);
+  font-weight: 550;
+  cursor: pointer;
+  transition: all 0.16s var(--ease);
+}
+.bo-chip:hover {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+  background: var(--accent-soft);
+}
+
+.bo-count {
+  margin-bottom: 12px;
+  font-size: var(--step--1);
+  color: var(--text-2);
+}
+.bo-count strong { color: var(--text-1); font-weight: 650; }
+
+.bo-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 12px;
+}
+
+.bo-state {
+  padding: 46px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: var(--text-2);
+}
+.bo-state > svg { color: var(--accent); }
+.bo-warn { color: var(--warm) !important; }
+.bo-state h2 {
+  margin-top: 14px;
+  font-size: var(--step-1);
+  font-weight: 620;
+  letter-spacing: -0.015em;
+  color: var(--text-1);
+}
+.bo-state p {
+  margin-top: 8px;
+  max-width: 46ch;
+  font-size: var(--step--1);
+  line-height: 1.55;
+}
+.bo-retry { margin-top: 18px; height: 40px; }
+
+/* Skeletons match the card height so the grid doesn't reflow on arrival. */
+.bo-sk {
+  position: relative;
+  height: 222px;
+  overflow: hidden;
+}
+.bo-sk::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--text-3) 12%, transparent), transparent);
+  animation: sk-sweep 1.4s ease-in-out infinite;
+}
